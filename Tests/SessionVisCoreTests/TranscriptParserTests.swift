@@ -17,6 +17,7 @@ import Testing
 
     @Test func title() throws {
         #expect(try events(#"{"type":"ai-title","aiTitle":"Media page scroll performance","sessionId":"s1"}"#) == [.title("Media page scroll performance")])
+        #expect(try events(#"{"type":"custom-title","customTitle":"Scroll perf fix","sessionId":"s1"}"#) == [.customTitle("Scroll perf fix")])
     }
 
     @Test func relocatedAndWorktree() throws {

@@ -32,6 +32,9 @@ public enum TranscriptParser {
         case "ai-title":
             guard let t = obj["aiTitle"] as? String else { return [] }
             return wrap([.title(t)])
+        case "custom-title":
+            guard let t = obj["customTitle"] as? String else { return [] }
+            return wrap([.customTitle(t)])
         case "relocated":
             guard let c = obj["relocatedCwd"] as? String else { return [] }
             return wrap([.relocated(cwd: c)])

@@ -3,6 +3,8 @@ import Foundation
 /// The events one transcript record can yield.
 public enum TranscriptEvent: Equatable, Sendable {
     case title(String)
+    /// A `custom-title` record: the name the session was given (renamed by the user or the app). Outranks `title`.
+    case customTitle(String)
     case relocated(cwd: String)
     case worktree(name: String, branch: String, path: String)
     case userPrompt(text: String)

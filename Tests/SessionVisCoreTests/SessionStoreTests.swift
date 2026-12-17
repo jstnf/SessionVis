@@ -40,6 +40,12 @@ final class TestClock: @unchecked Sendable {
         snap = await store.snapshot()
         #expect(snap.agents[0].title == "Scroll perf")
         #expect(snap.agents[0].branch == "main")
+        // A rename outranks the AI title, the newest rename wins, and a later AI title does not override it.
+        await store.apply(line(.customTitle("Media hitch")))
+        #expect(await store.snapshot().agents[0].title == "Media hitch")
+        await store.apply(line(.customTitle("Media hitch, take two")))
+        await store.apply(line(.title("Scroll perf again")))
+        #expect(await store.snapshot().agents[0].title == "Media hitch, take two")
     }
 
     @Test func historicalLinesSetStatusWhenClockIsAhead() async {

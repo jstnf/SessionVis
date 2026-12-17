@@ -13,6 +13,7 @@ public actor SessionStore {
         let sessionId: String
         var kind: AgentKind
         var aiTitle: String?
+        var customTitle: String?
         var firstPrompt: String?
         var machine: StatusMachine
         var hueIndex: Int
@@ -44,6 +45,7 @@ public actor SessionStore {
 
         var title: String {
             if case .subagent(_, let description, _, _) = kind { return description }
+            if let customTitle, !customTitle.isEmpty { return customTitle }
             if let aiTitle, !aiTitle.isEmpty { return aiTitle }
             if let firstPrompt { return SessionStore.truncateOnWord(firstPrompt, max: 60) }
             return String(sessionId.prefix(8))
@@ -251,6 +253,8 @@ public actor SessionStore {
         switch line.event {
         case .title(let title):
             if case .main = rec.kind { rec.aiTitle = title }
+        case .customTitle(let title):
+            if case .main = rec.kind { rec.customTitle = title }
         case .relocated(let cwd):
             rec.cwd = cwd
             rec.worktree = folder.worktreeName(ofCwd: cwd)
